@@ -1,6 +1,9 @@
 ---
 /**
  * Parede de logos dos parceiros — dados em src/data/partners.json.
+ * Todos os logos ocupam a mesma ÁREA (e não a mesma altura): um logo largo fica mais baixo e um
+ * alto mais estreito, para nenhum parecer maior do que os outros. Os ficheiros devem vir sem margens.
+ * <slot />: conteúdo extra antes dos logos (ex.: o mapa dos bairros no Sobre nós).
  */
 import { Image } from 'astro:assets';
 import Rich from '../ui/Rich.astro';
@@ -10,26 +13,30 @@ import { useTranslations, type Lang } from '../../i18n';
 
 interface Props {
   lang: Lang;
+  /** Versão resumida: logos pequenos numa faixa, para páginas que não a inicial. */
+  compact?: boolean;
+  id?: string;
 }
-const { lang } = Astro.props;
+const { lang, compact = false, id } = Astro.props;
 const t = useTranslations(lang).home.partners;
 ---
 
-<section class="partners paper paper--cream">
+<section class:list={['partners paper paper--cream', { 'partners--compact': compact, 'paper--tight': compact && !Astro.slots.has('default') }]} id={id}>
   <div class="container partners__grid">
     <div>
       <SectionLabel text={t.label} />
       <Rich as="h2" text={t.title} class="partners__title" />
     </div>
 
+    <slot />
+
     <ul class="partners__logos" role="list">
       {
         partners.map((partner) => {
-          const logo = (
-            <Image src={partnerLogo(partner.logo)} alt={partner.name} width={180} widths={[180, 360]} sizes="180px" />
-          );
+          const file = partnerLogo(partner.logo);
+          const logo = <Image src={file} alt={partner.name} widths={[180, 360]} sizes="180px" />;
           return (
-            <li title={partner.name}>
+            <li title={partner.name} style={`--w:${(Math.sqrt(file.width / file.height) * (partner.scale ?? 1)).toFixed(3)}`}>
               {partner.url ? (
                 <a href={partner.url} target="_blank" rel="noopener">
                   {logo}
@@ -59,10 +66,16 @@ const t = useTranslations(lang).home.partners;
   }
   .partners__logos {
     display: grid;
-    /* 2 por linha no telemóvel, 5 no ecrã largo (10 parceiros = linhas completas) */
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    /* 3 por linha no telemóvel, 5 no ecrã largo */
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: var(--space-s);
     padding: 0;
+  }
+  /* 3 por linha: se o último ficar sozinho, fica ao centro */
+  @media (max-width: 47.99rem) {
+    .partners:not(.partners--compact) li:last-child:nth-child(3n + 1) {
+      grid-column: 2;
+    }
   }
   @media (min-width: 48rem) {
     .partners__logos {
@@ -70,6 +83,7 @@ const t = useTranslations(lang).home.partners;
     }
   }
   .partners__logos li {
+    container-type: inline-size;
     display: grid;
     place-items: center;
     aspect-ratio: 3 / 2;
@@ -85,9 +99,30 @@ const t = useTranslations(lang).home.partners;
     display: contents;
   }
   .partners__logos :global(img) {
-    max-height: 4.2rem;
-    width: auto;
-    max-width: 100%;
-    object-fit: contain;
+    /* largura = raiz(proporção) × lado: dá a todos a mesma área */
+    width: min(100%, var(--w) * 42cqi);
+    height: auto;
+    mix-blend-mode: multiply; /* esconde o fundo branco de alguns ficheiros */
+  }
+
+  /* — Versão resumida — */
+  .partners--compact .partners__title {
+    font-size: var(--title-block);
+  }
+  .partners--compact .partners__logos {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+  @media (min-width: 60rem) {
+    .partners--compact .partners__logos {
+      grid-template-columns: repeat(10, minmax(0, 1fr));
+    }
+  }
+  .partners--compact .partners__logos li {
+    aspect-ratio: 1;
+    padding: var(--space-2xs);
+    background: none;
+  }
+  .partners--compact .partners__logos :global(img) {
+    width: min(100%, var(--w) * 58cqi);
   }
 </style>

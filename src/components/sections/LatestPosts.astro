@@ -56,4 +56,10 @@ const posts = (await getPosts(lang)).slice(0, limit);
     grid-template-columns: repeat(auto-fill, minmax(min(100%, 18rem), 1fr));
     gap: var(--space-l);
   }
+  /* telemóvel: só o artigo mais recente; os outros ficam em "Ver tudo" */
+  @media (max-width: 39.99rem) {
+    .latest__grid > :global(.post-card:nth-child(n + 2)) {
+      display: none;
+    }
+  }
 </style>

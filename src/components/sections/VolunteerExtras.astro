@@ -9,6 +9,7 @@ import LineIcon from '../ui/LineIcon.astro';
 import type { LineIconName } from '../../lib/line-icons';
 import Characters from '../ui/Characters.astro';
 import PhotoStrip from '../ui/PhotoStrip.astro';
+import { site } from '../../config/site';
 import { useTranslations, type Lang } from '../../i18n';
 
 interface Props {
@@ -44,12 +45,16 @@ const icons: LineIconName[] = ['image', 'compass', 'idea', 'flower', 'trophy'];
           {
             t.psycho.list.map((item, i) => (
               <li>
-                <LineIcon name={icons[i % icons.length]!} size="1.4em" />
+                <LineIcon name={icons[i % icons.length]!} size="1.4em" color="var(--orange)" />
                 {item}
               </li>
             ))
           }
         </ul>
+        <p class="psycho__partners">
+          <strong>{t.psycho.partners}</strong>
+          <a href={`mailto:${site.email}?subject=${lang === 'pt' ? 'Parceria' : 'Partnership'}`}>{t.psycho.partnersLink}</a>
+        </p>
       </article>
     </div>
 
@@ -123,26 +128,25 @@ const icons: LineIconName[] = ['image', 'compass', 'idea', 'flower', 'trophy'];
     rotate: -2deg;
     margin-block-start: var(--space-s);
   }
-  /* Atividades como "autocolantes" mostarda, ligeiramente tortos */
+  /* Ícone + texto, sem fundo: são exemplos, não botões */
   .psycho__list {
     display: flex;
     flex-wrap: wrap;
-    gap: var(--space-s);
+    gap: var(--space-s) var(--space-l);
   }
   .psycho__list li {
     display: inline-flex;
     align-items: center;
     gap: 0.5em;
-    padding: 0.6em 1.1em;
-    border-radius: 999px;
-    background: var(--mustard) url('/textures/paper-mustard.webp') center / 600px;
-    color: var(--navy-900);
     font-weight: 500;
-    rotate: -1.5deg;
   }
-  .psycho__list li:nth-child(even) {
-    rotate: 1.5deg;
-    background: var(--navy) url('/textures/paper-navy.webp') center / 600px;
-    color: var(--white);
+  .psycho__partners {
+    padding-block-start: var(--space-m);
+    border-block-start: 1px solid var(--line);
+  }
+  .psycho__partners a {
+    display: inline-block;
+    margin-inline-start: 0.4em;
+    font-weight: 500;
   }
 </style>

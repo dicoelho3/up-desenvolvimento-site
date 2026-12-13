@@ -44,6 +44,7 @@ const groups = [
         ))
       }
     </div>
+    <p class="impact__source">{t.source}</p>
   </div>
 </section>
 
@@ -54,6 +55,11 @@ const groups = [
   .impact__intro {
     max-width: 62ch;
     margin-block: var(--space-m) var(--space-2xl);
+    color: var(--text-soft);
+  }
+  .impact__source {
+    margin-block-start: var(--space-l);
+    font-size: var(--step--1);
     color: var(--text-soft);
   }
   .impact__grid {

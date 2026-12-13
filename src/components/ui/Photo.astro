@@ -16,6 +16,8 @@ interface Props {
   widths?: number[];
   sizes?: string;
   loading?: 'lazy' | 'eager';
+  /** Foto do topo da página: descarrega primeiro e aparece com o resto, não depois. */
+  priority?: boolean;
   class?: string;
   aspect?: string;
   /** Ponto de foco do recorte (CSS object-position), ex. "center 70%" para mostrar a parte de baixo. */
@@ -30,6 +32,7 @@ const {
   widths = [400, 700, 1000],
   sizes = '(min-width: 60rem) 33vw, 90vw',
   loading = 'lazy',
+  priority = false,
   class: className,
   aspect,
   focus,
@@ -37,7 +40,15 @@ const {
 ---
 
 <figure class:list={['photo', `photo--tilt-${tilt}`, className]} style={[aspect && `--aspect:${aspect}`, focus && `--focus:${focus}`].filter(Boolean).join(';') || undefined}>
-  <Image src={src} alt={alt} widths={widths} sizes={sizes} loading={loading} />
+  <Image
+    src={src}
+    alt={alt}
+    widths={widths}
+    sizes={sizes}
+    loading={priority ? 'eager' : loading}
+    decoding={priority ? 'sync' : 'async'}
+    fetchpriority={priority ? 'high' : undefined}
+  />
   {note && <figcaption class="photo__note hand">{note}</figcaption>}
 </figure>
 

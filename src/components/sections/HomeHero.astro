@@ -4,7 +4,6 @@ import teamCircle from '../../assets/photos/team-circle.png';
 import Rich from '../ui/Rich.astro';
 import Button from '../ui/Button.astro';
 import Doodle from '../ui/Doodle.astro';
-import TitleArrow from '../ui/TitleArrow.astro';
 import { site } from '../../config/site';
 import { path, useTranslations, type Lang } from '../../i18n';
 
@@ -26,7 +25,6 @@ const t = useTranslations(lang);
       </p>
       <h1 class="hero__title">
         <Rich text={t.home.hero.title} />
-        <TitleArrow />
       </h1>
       <p class="lead">{t.home.hero.lead}</p>
       <div class="hero__actions">
@@ -40,8 +38,9 @@ const t = useTranslations(lang);
         src={teamCircle}
         alt=""
         widths={[480, 720, 1000, 1400]}
-        sizes="(min-width: 60rem) 48vw, 95vw"
+        sizes="(min-width: 60rem) 54vw, 95vw"
         loading="eager"
+        decoding="sync"
         fetchpriority="high"
         class="hero__photo"
       />
@@ -73,7 +72,9 @@ const t = useTranslations(lang);
   }
   @media (min-width: 60rem) {
     .hero__grid {
-      grid-template-columns: 1fr 1fr;
+      /* o texto ocupa só a largura do título ("comunidades."); a foto fica com todo o resto */
+      grid-template-columns: calc(8.5 * var(--title-page)) minmax(0, 1fr);
+      gap: 0;
     }
   }
   .hero__eyebrow {
@@ -127,16 +128,12 @@ const t = useTranslations(lang);
   /* Em ecrã largo a foto cresce para a margem direita */
   @media (min-width: 60rem) {
     .hero__visual {
-      width: calc(100% + 1rem);
-      max-width: 46rem;
+      /* aproveita a margem do ecrã, até 11rem, sem nunca a ultrapassar */
+      --bleed: min(11rem, max(var(--gutter), (100vw - var(--container)) / 2) - 0.5rem);
+      width: calc(100% + var(--bleed));
+      max-width: none;
       justify-self: end;
-      margin-inline-end: -1rem;
-    }
-  }
-  @media (min-width: 80rem) {
-    .hero__visual {
-      width: calc(100% + 5rem);
-      margin-inline-end: -4rem;
+      margin-inline-end: calc(var(--bleed) * -1);
     }
   }
   :global(.hero__photo) {

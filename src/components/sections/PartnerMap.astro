@@ -1,0 +1,187 @@
+---
+/**
+ * Versão resumida do mapa dos bairros (a interativa está na página inicial): o mapa fica
+ * esbatido e só os bairros com associação parceira têm cor. Vai dentro da secção de parceiros.
+ * Dados em src/data/neighborhoods.json.
+ */
+import { Image } from 'astro:assets';
+import Rich from '../ui/Rich.astro';
+import { neighborhoods, partnerLogo } from '../../data';
+import landmarks from '../../data/map-landmarks.json';
+import { map, toPct } from '../../lib/map';
+import { useTranslations, type Lang } from '../../i18n';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+const hoods = [...neighborhoods]
+  .sort((a, b) => a.since.localeCompare(b.since))
+  .map((h) => ({ ...h, pos: toPct(h.coords.lat, h.coords.lng) }));
+// Só cidades e concelhos: chega para situar, sem competir com os bairros parceiros
+const places = landmarks.items
+  .filter((l) => l.kind === 'city' || l.kind === 'town')
+  .map((l) => ({ label: l.name[lang], pos: toPct(l.lat, l.lng) }));
+const at = (pos: { left: number; top: number }) => `left:${pos.left.toFixed(2)}%;top:${pos.top.toFixed(2)}%`;
+---
+
+<div class="pmap">
+  <div class="pmap__list">
+    <Rich as="h3" text={t.about.partnerMap.title} class="pmap__title" />
+    <ul role="list">
+      {
+        hoods.map((h) => (
+          <li>
+            <span class="pmap__logo">
+              <Image src={partnerLogo(h.logo)} alt="" width={112} />
+            </span>
+            <span>
+              <strong>{h.name}</strong>
+              <br />
+              {h.partner} · {t.common.since} {h.since}
+            </span>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+
+  <figure class="pmap__figure">
+    <div class="pmap__canvas" style={`aspect-ratio:${map.width} / ${map.height}`}>
+      <img src={map.image} alt={t.home.neighborhoods.mapAlt} width={map.width} height={map.height} loading="lazy" decoding="async" />
+      {
+        places.map((p) => (
+          <span class="pmap__place" aria-hidden="true" style={at(p.pos)}>
+            {p.label}
+          </span>
+        ))
+      }
+      {
+        hoods.map((h) => (
+          <span class:list={['pmap__hood', { 'pmap__hood--left': h.pos.left > 60 }]} aria-hidden="true" style={at(h.pos)}>
+            <span class="pmap__dot" />
+            {h.name}
+          </span>
+        ))
+      }
+      <span class="pmap__credit">
+        © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>
+      </span>
+    </div>
+    <figcaption>
+      <span class="pmap__dot" aria-hidden="true"></span>
+      {t.about.partnerMap.legend}
+    </figcaption>
+  </figure>
+</div>
+
+<style>
+  .pmap {
+    display: grid;
+    gap: var(--space-xl);
+    align-items: center;
+  }
+  @media (min-width: 56rem) {
+    .pmap {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+  .pmap__title {
+    margin-block-end: var(--space-l);
+    font-size: var(--title-block);
+  }
+  .pmap__list ul {
+    display: grid;
+    gap: var(--space-m);
+  }
+  .pmap__list li {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    align-items: center;
+    gap: var(--space-s);
+    line-height: 1.35;
+  }
+  .pmap__logo {
+    display: grid;
+    place-items: center;
+    width: 3.5rem;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: #fff;
+    box-shadow: 0 0 0 2px var(--sun);
+    overflow: hidden;
+  }
+  .pmap__logo :global(img) {
+    width: 78%;
+    height: 78%;
+    object-fit: contain;
+  }
+  .pmap__canvas {
+    position: relative;
+    overflow: hidden;
+    border-radius: var(--radius);
+    background: var(--cream-50);
+  }
+  /* o resto do mapa fica esbatido, para os bairros parceiros saltarem à vista */
+  .pmap__canvas > img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: grayscale(1);
+    opacity: 0.4;
+  }
+  .pmap__place,
+  .pmap__hood {
+    position: absolute;
+    white-space: nowrap;
+  }
+  .pmap__place {
+    translate: -50% -50%;
+    font-size: 0.72rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: color-mix(in oklab, var(--navy) 65%, var(--cream));
+  }
+  .pmap__hood {
+    display: flex;
+    align-items: center;
+    gap: 0.5em;
+    translate: -0.55em -50%;
+    font-size: var(--step--1);
+    font-weight: 700;
+    color: var(--navy-900);
+    text-shadow:
+      0 0 3px var(--cream-50),
+      0 0 6px var(--cream-50);
+  }
+  .pmap__hood--left {
+    flex-direction: row-reverse;
+    translate: calc(-100% + 0.55em) -50%;
+  }
+  .pmap__dot {
+    flex: none;
+    display: inline-block;
+    width: 1.1em;
+    aspect-ratio: 1;
+    border: 2px solid var(--navy-900);
+    border-radius: 50%;
+    background: var(--orange);
+  }
+  .pmap__canvas .pmap__dot {
+    box-shadow: 0 0 0 0.55em color-mix(in oklab, var(--orange) 35%, transparent);
+  }
+  .pmap__credit {
+    position: absolute;
+    inset-inline-end: 0.5rem;
+    inset-block-end: 0.3rem;
+    font-size: 0.62rem;
+  }
+  .pmap__figure figcaption {
+    display: flex;
+    align-items: center;
+    gap: 0.5em;
+    margin-block-start: var(--space-s);
+    font-size: var(--step--1);
+  }
+</style>

@@ -11,8 +11,10 @@ interface Props {
   post: CollectionEntry<'blog'>;
   lang: Lang;
   headingLevel?: 'h2' | 'h3';
+  /** Cartão visível ao abrir a página: a capa descarrega logo. */
+  priority?: boolean;
 }
-const { post, lang, headingLevel: Heading = 'h3' } = Astro.props;
+const { post, lang, headingLevel: Heading = 'h3', priority = false } = Astro.props;
 const { title, description, date, cover, coverAlt } = post.data;
 ---
 
@@ -20,7 +22,7 @@ const { title, description, date, cover, coverAlt } = post.data;
   <div class="post-card__media">
     {
       cover ? (
-        <img src={cover} alt={coverAlt ?? ''} loading="lazy" width="640" height="420" />
+        <img src={cover} alt={coverAlt ?? ''} loading={priority ? 'eager' : 'lazy'} fetchpriority={priority ? 'high' : undefined} width="640" height="420" />
       ) : (
         <div class="post-card__placeholder" aria-hidden="true">
           <LineIcon name="notebook" size="4.5rem" color="var(--navy)" />

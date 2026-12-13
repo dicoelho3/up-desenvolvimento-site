@@ -15,6 +15,7 @@ interface Props {
 }
 const { lang } = Astro.props;
 const t = useTranslations(lang);
+const frequencyIcons = { weekly: 'calendar', monthly: 'calendar', oneOff: 'hand-raise', inDevelopment: 'tools' } as const;
 ---
 
 <section class="programs paper paper--navy">
@@ -32,7 +33,7 @@ const t = useTranslations(lang);
                 src={photo(program.photo)}
                 alt={program.photoAlt ? pick(program.photoAlt, lang) : ''}
                 widths={[360, 640]}
-                sizes="(min-width: 64rem) 22vw, (min-width: 40rem) 45vw, 90vw"
+                sizes="(min-width: 68.75rem) 22vw, (min-width: 40rem) 45vw, 90vw"
                 class="program__photo"
               />
             )}
@@ -47,7 +48,10 @@ const t = useTranslations(lang);
                   <li>{d}</li>
                 ))}
               </ul>
-              <p class="program__frequency">{t.common[program.frequency]}</p>
+              <p class="program__frequency">
+                <LineIcon name={frequencyIcons[program.frequency]} color="var(--orange)" />
+                {t.common[program.frequency]}
+              </p>
             </div>
             <p class="program__highlight hand">{pick(program.highlight, lang)}</p>
           </li>
@@ -74,9 +78,33 @@ const t = useTranslations(lang);
   }
   .programs__grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
-    gap: var(--space-l);
+    /* 2 × 2 em ecrãs médios, 4 numa linha a partir de 1100px: nunca 3 + 1 */
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-xl) var(--space-l);
     padding: 0;
+  }
+  @media (min-width: 68.75rem) {
+    .programs__grid {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+  }
+  /* Telemóvel: carrossel horizontal (o cartão seguinte espreita, para se ver que há mais) */
+  @media (max-width: 39.99rem) {
+    .programs__grid {
+      grid-template-columns: none;
+      grid-auto-flow: column;
+      grid-auto-columns: 80%;
+      gap: var(--space-m);
+      margin-inline: calc(var(--gutter) * -1);
+      padding: 0 var(--gutter) var(--space-xl);
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      scroll-padding-inline: var(--gutter);
+      overscroll-behavior-x: contain;
+    }
+    .program {
+      scroll-snap-align: start;
+    }
   }
   .program {
     --text-soft: color-mix(in oklab, var(--navy) 78%, var(--cream));
@@ -128,12 +156,12 @@ const t = useTranslations(lang);
   }
   .program__frequency {
     margin-block-start: auto;
-    align-self: center;
-    padding: 0.4em 1.6em;
-    border-radius: 999px;
-    background: var(--navy);
-    color: var(--white);
-    font-weight: 500;
+    /* ícone + texto, sem fundo: é informação, não um botão */
+    display: flex;
+    align-items: center;
+    gap: 0.45em;
+    padding-block: var(--space-xs) var(--space-s);
+    font-weight: 600;
   }
   .program__highlight {
     align-self: center;

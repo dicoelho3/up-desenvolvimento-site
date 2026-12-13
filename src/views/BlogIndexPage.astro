@@ -26,8 +26,8 @@ const posts = await getPosts(lang);
           <p>{b.empty}</p>
         ) : (
           <div class="blog-list__grid">
-            {posts.map((post) => (
-              <PostCard post={post} lang={lang} headingLevel="h2" />
+            {posts.map((post, i) => (
+              <PostCard post={post} lang={lang} headingLevel="h2" priority={i < 3} />
             ))}
           </div>
         )

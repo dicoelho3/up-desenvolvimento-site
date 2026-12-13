@@ -39,7 +39,7 @@ const others = (await getPosts(lang)).filter((p) => p.id !== post.id).slice(0, 2
     {
       cover && (
         <div class="container post__cover">
-          <img src={cover} alt={coverAlt ?? ''} width="1200" height="700" />
+          <img src={cover} alt={coverAlt ?? ''} width="1200" height="700" fetchpriority="high" />
         </div>
       )
     }

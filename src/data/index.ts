@@ -34,7 +34,7 @@ const schemas = {
         title: localized,
         text: localized,
         details: localizedList,
-        frequency: z.enum(['weekly', 'monthly', 'oneOff']),
+        frequency: z.enum(['weekly', 'monthly', 'oneOff', 'inDevelopment']),
         highlight: localized,
         /** Foto do cartão (src/assets/photos) — caras de menores sempre tapadas */
         photo: z.string().optional(),
@@ -58,17 +58,30 @@ const schemas = {
     ),
   }),
   partners: z.object({
-    items: z.array(z.object({ name: z.string(), logo: z.string(), url: z.url().optional() })),
+    items: z.array(z.object({
+        name: z.string(),
+        logo: z.string(),
+        url: z.url().optional(),
+        /** Acerto ótico do tamanho (1 = normal); para logos de traço fino, que parecem mais pequenos. */
+        scale: z.number().min(0.5).max(1.5).optional(),
+      })),
   }),
   founders: z.object({
     items: z.array(z.object({ name: z.string(), photo: z.string(), studies: z.string(), quote: localized })),
   }),
-  timeline: z.object({ items: z.array(z.object({ year: z.string(), icon, title: localized, text: localized })) }),
+  timeline: z.object({ items: z.array(z.object({
+        year: z.string(),
+        icon,
+        title: localized,
+        text: localized,
+        /** Fotos desse ano (src/assets/photos), em pequenos balões por baixo do cartão. */
+        photos: z.array(z.string()).optional(),
+      })) }),
   survey: z.object({
     mentees: z.array(z.object({ value: z.number().min(0).max(100), text: localized })),
     mentors: z.array(z.object({ value: z.number().min(0).max(100), text: localized })),
   }),
-  testimonials: z.object({ items: z.array(z.object({ name: z.string(), role: localized, quote: localized })) }),
+  testimonials: z.object({ items: z.array(z.object({ name: z.string(), role: localized, quote: localized, photo: z.string().optional() })) }),
   team: z.object({
     direction: z.array(
       z.object({ name: z.string(), role: localized, area: localized.optional(), photo: z.string().optional() }),

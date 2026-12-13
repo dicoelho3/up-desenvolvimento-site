@@ -10,20 +10,22 @@ import { path, pick, useTranslations, type Lang } from '../../i18n';
 
 interface Props {
   lang: Lang;
+  /** Versão resumida (uma faixa só com os números), para páginas que não a inicial. */
+  compact?: boolean;
 }
-const { lang } = Astro.props;
+const { lang, compact = false } = Astro.props;
 const t = useTranslations(lang).home.stats;
 ---
 
-<section class="stats paper paper--cream">
+<section class:list={['stats paper paper--cream', { 'stats--compact paper--tight': compact }]}>
   <div class="container">
     <div class="stats__head">
       <div>
         <SectionLabel text={t.label} />
-        <Rich as="h2" text={t.title} class="stats__title" />
+        <Rich as="h2" text={t.title} class:list={['stats__title', { 'visually-hidden': compact }]} />
       </div>
       <p class="stats__note">
-        {t.note}
+        {!compact && t.note}
         <a href={`${path('about', lang)}#impacto`}>{t.link}</a>
       </p>
     </div>
@@ -35,8 +37,7 @@ const t = useTranslations(lang).home.stats;
             <dt>{pick(stat.label, lang)}</dt>
             <dd>
               {stat.icon && <LineIcon name={stat.icon} size="2.6rem" class="stat__icon" />}
-              <span class="visually-hidden">{stat.value}</span>
-              <span class="stat__value" aria-hidden="true" data-count={stat.value}>{stat.value}</span>
+              {stat.value}
             </dd>
           </div>
         ))
@@ -45,44 +46,7 @@ const t = useTranslations(lang).home.stats;
   </div>
 </section>
 
-<script>
-  // Os números contam de 0 até ao valor quando aparecem no ecrã ("+7.000", "100.000€"…).
-  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    const els = document.querySelectorAll<HTMLElement>('.stat__value[data-count]');
-    const io = new IntersectionObserver(
-      (entries) => {
-        for (const entry of entries) {
-          if (!entry.isIntersecting) continue;
-          io.unobserve(entry.target);
-          const el = entry.target as HTMLElement;
-          const m = el.dataset.count!.match(/^(\D*)([\d.,\s]+)(.*)$/);
-          if (!m) continue;
-          const [, pre, num, post] = m as unknown as [string, string, string, string];
-          const sep = /\d[.\s]\d{3}/.test(num) ? num.match(/\d([.\s])\d{3}/)![1]! : '';
-          const target = Number(num.replace(/[.,\s]/g, ''));
-          const fmt = (n: number) => (sep ? String(n).replace(/\B(?=(\d{3})+(?!\d))/g, sep) : String(n));
-          const t0 = performance.now();
-          const dur = 1600;
-          const tick = (t: number) => {
-            const p = Math.min(1, (t - t0) / dur);
-            const eased = 1 - Math.pow(1 - p, 3);
-            el.textContent = pre + fmt(Math.round(target * eased)) + post;
-            if (p < 1) requestAnimationFrame(tick);
-          };
-          el.textContent = pre + '0' + post;
-          requestAnimationFrame(tick);
-        }
-      },
-      { rootMargin: '0px 0px -15% 0px' },
-    );
-    els.forEach((el) => io.observe(el));
-  }
-</script>
-
 <style>
-  .stat__value {
-    font-variant-numeric: tabular-nums;
-  }
   .stats__head {
     display: flex;
     flex-wrap: wrap;
@@ -154,5 +118,21 @@ const t = useTranslations(lang).home.stats;
   .stat dt {
     font-size: var(--step--1);
     line-height: 1.35;
+  }
+
+  /* — Versão resumida: números soltos, sem cartões — */
+  .stats--compact .stats__head {
+    margin-block-end: var(--space-s);
+  }
+  .stats--compact .stat {
+    min-height: 0;
+    justify-content: flex-end;
+    padding: var(--space-xs);
+    background: none;
+    color: var(--navy);
+    rotate: none;
+  }
+  .stats--compact :global(.stat__icon) {
+    display: none;
   }
 </style>

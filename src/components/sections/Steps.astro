@@ -10,16 +10,18 @@ import SectionLabel from '../ui/SectionLabel.astro';
 interface Props {
   label: string;
   title: string;
+  intro?: string;
   items: { title: string; text: string; icon?: LineIconName }[];
   tone?: 'cream' | 'mustard' | 'navy';
 }
-const { label, title, items, tone = 'navy' } = Astro.props;
+const { label, title, intro, items, tone = 'navy' } = Astro.props;
 ---
 
 <section class:list={['steps paper', `paper--${tone}`]}>
   <div class="container">
     <SectionLabel text={label} />
     <Rich as="h2" text={title} class="steps__title" />
+    {intro && <p class="steps__intro">{intro}</p>}
 
     <ol class="steps__list" role="list">
       {
@@ -45,6 +47,11 @@ const { label, title, items, tone = 'navy' } = Astro.props;
     font-size: var(--title-section);
     margin-block-end: var(--space-2xl);
     max-width: 20ch;
+  }
+  .steps__intro {
+    max-width: 60ch;
+    margin-block: calc(var(--space-xl) * -1) var(--space-2xl);
+    color: var(--text-soft);
   }
   .steps__list {
     position: relative;

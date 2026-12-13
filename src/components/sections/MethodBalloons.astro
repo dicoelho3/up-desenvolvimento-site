@@ -1,0 +1,191 @@
+---
+/**
+ * "Metodologia UP": quatro balões presos ao mesmo nó, "o método UP".
+ * Textos em src/i18n (about.method).
+ */
+import Rich from '../ui/Rich.astro';
+import SectionLabel from '../ui/SectionLabel.astro';
+import LineIcon from '../ui/LineIcon.astro';
+import type { LineIconName } from '../../lib/line-icons';
+import { useTranslations, type Lang } from '../../i18n';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const m = useTranslations(lang).about.method;
+const icons: LineIconName[] = ['pin', 'open-book', 'users', 'chart-growth'];
+---
+
+<section class="method paper paper--mustard" id="metodologia">
+  <div class="container">
+    <SectionLabel text={m.label} />
+    <Rich as="h2" text={m.title} class="method__title" />
+
+    <div class="method__bunch">
+    <ul class="method__balloons" role="list">
+      {
+        m.items.map((item, i) => (
+          <li class="balloon" data-reveal style={`--reveal-delay:${i * 90}ms`}>
+            <LineIcon name={icons[i]!} size="2.1rem" class="balloon__icon" />
+            <h3>{item.title}</h3>
+            <p>{item.text}</p>
+          </li>
+        ))
+      }
+    </ul>
+    <!-- 2 × 2 (telemóvel/tablet): os fios dos balões de cima passam por trás dos de baixo -->
+    <svg class="method__strings method__strings--behind" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M25 47 C 25 53, 50 50, 50 60 V100 M75 47 C 75 53, 50 50, 50 60"></path>
+    </svg>
+    </div>
+
+    <!-- Os fios: saem de cada balão e juntam-se no nó (x em milésimos da largura, y em px) -->
+    <svg class="method__strings method__strings--wide" viewBox="0 0 1000 140" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M116 0 C 130 80, 400 60, 500 140 M372 -32 C 372 50, 470 70, 500 140 M628 -32 C 628 50, 530 70, 500 140 M884 0 C 870 80, 600 60, 500 140"></path>
+    </svg>
+    <svg class="method__strings method__strings--narrow" viewBox="0 0 1000 90" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M240 0 C 250 50, 450 40, 500 90 M760 0 C 750 50, 550 40, 500 90 M500 0 V90"></path>
+    </svg>
+    <p class="method__knot hand">{m.knot}</p>
+  </div>
+</section>
+
+<style>
+  .method {
+    overflow: clip;
+  }
+  .method__title {
+    font-size: var(--title-section);
+    margin-block-end: var(--space-2xl);
+  }
+  .method__balloons {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-l) var(--space-s);
+    padding: 0;
+  }
+  .balloon {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-2xs);
+    justify-self: center;
+    width: 100%;
+    max-width: 17rem;
+    aspect-ratio: 5 / 6.6;
+    padding: 0 12% 6%;
+    border-radius: 50% / 45% 45% 55% 55%;
+    background: var(--navy) url('/textures/paper-navy.webp') center / 900px;
+    color: var(--white);
+    text-align: center;
+    hyphens: auto;
+  }
+  .balloon:nth-child(even) {
+    background: var(--cream-50);
+    color: var(--navy);
+  }
+  /* o nó do balão */
+  .balloon::after {
+    content: '';
+    position: absolute;
+    inset-block-start: calc(100% - 3px);
+    inset-inline-start: 50%;
+    translate: -50% 0;
+    border: 0.5rem solid transparent;
+    border-block-start: 0;
+    border-block-end-color: var(--navy);
+  }
+  .balloon:nth-child(even)::after {
+    border-block-end-color: var(--cream-50);
+  }
+  .balloon h3 {
+    font-size: clamp(0.88rem, 0.7rem + 0.8vw, 1.2rem);
+    line-height: 1.12;
+  }
+  .balloon p {
+    font-size: clamp(0.82rem, 0.76rem + 0.25vw, 0.98rem);
+    line-height: 1.3;
+  }
+  .method__strings {
+    display: block;
+    width: 100%;
+    overflow: visible;
+  }
+  .method__strings path {
+    fill: none;
+    stroke: var(--navy-900);
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    vector-effect: non-scaling-stroke;
+  }
+  .method__bunch {
+    position: relative;
+  }
+  .method__strings--behind {
+    position: absolute;
+    inset: 0;
+    height: 100%;
+  }
+  .method__strings--wide {
+    display: none;
+  }
+  .method__strings--narrow {
+    height: 90px;
+  }
+  .method__knot {
+    position: relative;
+    padding-block-start: 0.6rem;
+    font-size: var(--step-3);
+    text-align: center;
+  }
+  .method__knot::before {
+    content: '';
+    position: absolute;
+    inset-block-start: -0.35rem;
+    inset-inline-start: 50%;
+    width: 0.8rem;
+    aspect-ratio: 1;
+    translate: -50% 0;
+    border-radius: 50%;
+    background: var(--navy-900);
+  }
+  @media (max-width: 35.99rem) {
+    .balloon {
+      padding-inline: 9%;
+    }
+    .balloon :global(.balloon__icon) {
+      display: none;
+    }
+  }
+  @media (min-width: 60rem) {
+    .method__balloons {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: var(--space-l);
+      padding-block-end: 0;
+    }
+    /* os de fora um pouco mais baixos, como um molho de balões */
+    .balloon {
+      margin-block-end: 32px;
+    }
+    .balloon:first-child,
+    .balloon:last-child {
+      margin-block: 32px 0;
+    }
+    .method__strings--wide {
+      display: block;
+      height: 140px;
+    }
+    .balloon {
+      gap: var(--space-xs);
+    }
+    .method__strings--behind,
+    .method__strings--narrow {
+      display: none;
+    }
+  }
+</style>

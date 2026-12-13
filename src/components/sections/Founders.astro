@@ -17,7 +17,7 @@ const { lang } = Astro.props;
 const t = useTranslations(lang).about.founders;
 ---
 
-<section class="founders paper paper--cream">
+<section class="founders paper paper--cream" id="fundadores">
   <div class="container">
     <SectionLabel text={t.label} />
     <Rich as="h2" text={t.title} class="founders__title" />

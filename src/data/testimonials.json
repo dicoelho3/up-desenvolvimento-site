@@ -2,14 +2,16 @@
   "items": [
     {
       "name": "Simão Chaves",
+      "photo": "testemunho-simao.jpg",
       "role": { "pt": "Mentor", "en": "Mentor" },
       "quote": {
-        "pt": "Abracei este projeto pois acredito que, com apenas 1h30min por semana, é possível fazer a diferença na vida de um jovem.",
+        "pt": "Abracei este projeto pois acredito que, com apenas 1h30 por semana, é possível fazer a diferença na vida de um jovem.",
         "en": "I embraced this project because I believe that with just 1h30 a week, you can make a difference in a young person’s life."
       }
     },
     {
       "name": "Marta Lopes",
+      "photo": "testemunho-marta.jpg",
       "role": { "pt": "Mentora", "en": "Mentor" },
       "quote": {
         "pt": "Juntei-me ao UP quase por acaso, para substituir um mentor numa quinta-feira. Dois anos depois, não podia estar mais feliz e orgulhosa das mentoradas que tenho acompanhado.",
@@ -18,6 +20,7 @@
     },
     {
       "name": "Beatriz Sousa",
+      "photo": "testemunho-beatriz.jpg",
       "role": { "pt": "Presidente e Coordenadora Geral dos Bairros", "en": "President and General Neighbourhood Coordinator" },
       "quote": {
         "pt": "O UP é um projeto transformador, enriquecedor e com uma missão única.",

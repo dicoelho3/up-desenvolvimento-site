@@ -41,7 +41,7 @@ Coisas a resolver antes (ou depois) de pôr o site no ar.
 - [ ] Data de início da parceria na Damaia (2026?) e no Bairro Alto (2025?) → `src/data/neighborhoods.json`
 - [ ] **Confirmar a localização dos bairros no mapa** (as coordenadas são aproximadas e agora aparecem no mapa da página inicial / Sobre nós) → `src/data/neighborhoods.json`
 - [ ] Os 3 artigos do blog foram escritos com base no Relatório 2025/26 — rever ou trocar pelos artigos originais do Wix
-- [x] Direção no Sobre nós ("Quem faz o UP hoje"), com cargo e área de cada um; Mesa da AG e Conselho Fiscal com nomes em "Uma associação a sério". Dados em `src/data/team.json` (atualizar a cada mandato)
+- [x] Direção no Sobre nós ("Quem faz o UP hoje"), com cargo e área de cada um; a secção "Uma associação a sério" (Mesa da AG, Conselho Fiscal) saiu do site na review de 29/11/2026, mas os nomes continuam guardados. Dados em `src/data/team.json` (atualizar a cada mandato)
 - [ ] **Fotos da Direção** (7) → `src/assets/photos/` + o nome do ficheiro em `team.json` ("photo"). Até lá aparecem as iniciais. Confirmar que todos autorizam foto e nome no site
 - [ ] Confirmar nomes e cargos 2026/27 (ex.: "Marta Dias" no organigrama vs "Marta Pina Dias" nos Colaboradores Internos)
 - [ ] Rever a tradução inglesa (`src/i18n/en.ts` e `src/content/blog/en/`). Para esconder o inglês: `showLanguageSwitch: false` em `src/config/site.ts`

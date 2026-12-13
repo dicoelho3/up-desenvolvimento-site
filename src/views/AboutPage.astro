@@ -1,20 +1,25 @@
 ---
 /**
  * Página "Sobre nós" — /sobre-nos/ e /en/about/.
+ * As secções têm um id que o índice fixo (SectionNav) usa: ao mudar a ordem aqui,
+ * mudar também a ordem em about.index (src/i18n).
  */
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PageHero from '../components/sections/PageHero.astro';
+import SectionNav from '../components/ui/SectionNav.astro';
 import GapSection from '../components/sections/GapSection.astro';
-import AxesSection from '../components/sections/AxesSection.astro';
-import FeatureGrid from '../components/sections/FeatureGrid.astro';
-import Timeline from '../components/sections/Timeline.astro';
-import ImpactSurvey from '../components/sections/ImpactSurvey.astro';
 import Founders from '../components/sections/Founders.astro';
 import Team from '../components/sections/Team.astro';
-import NeighborhoodsSection from '../components/sections/NeighborhoodsSection.astro';
+import Timeline from '../components/sections/Timeline.astro';
+import FeatureGrid from '../components/sections/FeatureGrid.astro';
+import AxesSection from '../components/sections/AxesSection.astro';
+import PhotoStrip from '../components/ui/PhotoStrip.astro';
+import MethodBalloons from '../components/sections/MethodBalloons.astro';
+import ImpactSurvey from '../components/sections/ImpactSurvey.astro';
 import PartnersSection from '../components/sections/PartnersSection.astro';
-import { photo, team } from '../data';
-import { pick, useTranslations, type Lang } from '../i18n';
+import PartnerMap from '../components/sections/PartnerMap.astro';
+import { photo } from '../data';
+import { useTranslations, type Lang } from '../i18n';
 
 interface Props {
   lang: Lang;
@@ -23,38 +28,49 @@ const { lang } = Astro.props;
 const a = useTranslations(lang).about;
 // Ícones de linha desenhados à mão (a mesma família em todo o site)
 const valueIcons = ['line/heart', 'line/pin', 'line/chart-growth', 'line/users'] as const;
-// Órgãos sociais com os nomes (src/data/team.json) por baixo da descrição
-const names = (people: { name: string; role: { pt: string; en: string } }[]) =>
-  people.map((p) => `${p.name} (${pick(p.role, lang).toLowerCase()})`).join(', ');
-const governanceItems = a.governance.bodies.map((body, i) => ({
-  ...body,
-  text: i === 0 ? `${body.text} ${a.team.members}: ${names(team.assembly)}.` : i === 2 ? `${body.text} ${names(team.fiscal)}.` : body.text,
-}));
-const methodIcons = ['line/pin', 'line/open-book', 'line/users', 'line/chart-growth'] as const;
 ---
 
 <BaseLayout lang={lang} route="about" title={a.title} description={a.description}>
   <PageHero label={a.hero.label} title={a.hero.title} lead={a.hero.lead} image={photo('banca-recrutamento.jpg')} imageAlt={a.hero.imageAlt} imageAspect="4/5" imageFocus="center 60%" />
+  <SectionNav label={a.index.label} items={a.index.items} />
   <GapSection lang={lang} />
-  <AxesSection lang={lang} />
+  <Founders lang={lang} />
+  <Team lang={lang} />
+  <Timeline lang={lang} />
   <FeatureGrid
+    id="valores"
     label={a.values.label}
     title={a.values.title}
     tone="navy"
     items={a.values.items.map((item, i) => ({ ...item, icon: valueIcons[i] }))}
   />
-  <FeatureGrid
-    label={a.method.label}
-    title={a.method.title}
-    tone="mustard"
-    look="cards"
-    items={a.method.items.map((item, i) => ({ ...item, icon: methodIcons[i] }))}
-  />
-  <Team lang={lang} />
-  <Timeline lang={lang} />
-  <Founders lang={lang} />
+  <AxesSection lang={lang} />
+  <section class="paper paper--cream about-photos" aria-label={a.gallery.label}>
+    <div class="container">
+      <PhotoStrip
+        small
+        photos={[
+          { file: 'voluntarios-grupo.jpg', alt: a.gallery.group },
+          { file: 'formacao-voluntarios-2.jpg', alt: a.gallery.circle },
+          { file: 'bancas-baloes.jpg', alt: a.gallery.balloons },
+          { file: 'formacao-envelopes.jpg', alt: a.gallery.envelopes },
+          { file: 'oficina-ceramica.jpg', alt: a.gallery.pottery },
+          { file: 'voluntaria-baloes.jpg', alt: a.gallery.volunteer },
+        ]}
+      />
+    </div>
+  </section>
+  <MethodBalloons lang={lang} />
   <ImpactSurvey lang={lang} />
-  <NeighborhoodsSection lang={lang} />
-  <FeatureGrid label={a.governance.label} title={a.governance.title} items={governanceItems} id="organizacao" />
-  <PartnersSection lang={lang} />
+  <PartnersSection lang={lang} id="parceiros" compact>
+    <PartnerMap lang={lang} />
+  </PartnersSection>
 </BaseLayout>
+
+<style>
+  /* as fotos continuam a secção anterior (mesmo fundo) */
+  .about-photos {
+    padding-block-start: 0;
+    margin-block-start: calc(var(--space-xl) * -1);
+  }
+</style>

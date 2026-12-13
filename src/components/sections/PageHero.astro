@@ -45,7 +45,7 @@ const { label, title, lead, image, imageAlt = '', note, cutout = false, imageAsp
     {
       image && cutout && (
         <figure class="page-hero__cutout">
-          <Image src={image} alt={imageAlt} widths={[500, 800, 1200]} sizes="(min-width: 60rem) 42vw, 85vw" loading="eager" />
+          <Image src={image} alt={imageAlt} widths={[500, 800, 1200]} sizes="(min-width: 60rem) 26rem, 85vw" loading="eager" decoding="sync" fetchpriority="high" />
           {note && <figcaption class="hand">{note}</figcaption>}
         </figure>
       )
@@ -59,8 +59,8 @@ const { label, title, lead, image, imageAlt = '', note, cutout = false, imageAsp
           note={note}
           aspect={imageAspect}
           focus={imageFocus}
-          loading="eager"
-          sizes="(min-width: 60rem) 45vw, 90vw"
+          priority
+          sizes="(min-width: 80rem) 27rem, (min-width: 60rem) 36vw, 92vw"
           widths={[500, 800, 1200]}
         />
       )

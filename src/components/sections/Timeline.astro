@@ -2,10 +2,11 @@
 /**
  * O percurso do UP — dados em src/data/timeline.json.
  */
+import { Image } from 'astro:assets';
 import Rich from '../ui/Rich.astro';
 import LineIcon from '../ui/LineIcon.astro';
 import SectionLabel from '../ui/SectionLabel.astro';
-import { timeline } from '../../data';
+import { photo, timeline } from '../../data';
 import { pick, useTranslations, type Lang } from '../../i18n';
 
 interface Props {
@@ -15,7 +16,7 @@ const { lang } = Astro.props;
 const t = useTranslations(lang).about.timeline;
 ---
 
-<section class="timeline paper paper--cream">
+<section class="timeline paper paper--cream" id="percurso">
   <div class="container">
     <SectionLabel text={t.label} />
     <Rich as="h2" text={t.title} class="timeline__title" />
@@ -33,6 +34,19 @@ const t = useTranslations(lang).about.timeline;
               <h3>{pick(item.title, lang)}</h3>
               <p>{pick(item.text, lang)}</p>
             </div>
+            {item.photos && (
+              <div class="moment__balloons" aria-hidden="true">
+                {item.photos.map((file, n) => {
+                  // PNG = foto já recortada em forma de balão (com o seu próprio nó)
+                  const cutout = file.endsWith('.png');
+                  return (
+                    <span class:list={['mini-balloon', { 'mini-balloon--cutout': cutout }]} style={`--n:${n}`}>
+                      <Image src={photo(file)} alt="" width={160} />
+                    </span>
+                  );
+                })}
+              </div>
+            )}
           </li>
         ))
       }
@@ -53,7 +67,7 @@ const t = useTranslations(lang).about.timeline;
   }
   .moment {
     display: grid;
-    grid-template-rows: auto 1fr;
+    grid-template-rows: auto 1fr auto;
     gap: var(--space-m);
   }
   .moment__year {
@@ -102,5 +116,65 @@ const t = useTranslations(lang).about.timeline;
   .moment__card p {
     font-size: var(--step--1);
     color: var(--text-soft);
+  }
+
+  /* — Fotos de cada ano em pequenos balões, que baloiçam presos pelo fio — */
+  /* linhas partilhadas: os cartões ficam todos com a mesma altura, com ou sem fotos */
+  @media (min-width: 70rem) {
+    .moment {
+      grid-row: span 3;
+      grid-template-rows: subgrid;
+    }
+  }
+  .moment__balloons {
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 0.4rem;
+    padding-block-end: 2.2rem;
+  }
+  .mini-balloon {
+    position: relative;
+    width: 3.5rem;
+    transform-origin: 50% 160%;
+  }
+  .mini-balloon:nth-child(even) {
+    translate: 0 0.7rem;
+  }
+  .mini-balloon--cutout {
+    width: 5rem;
+  }
+  .mini-balloon :global(img) {
+    width: 100%;
+    aspect-ratio: 5 / 6;
+    object-fit: cover;
+    object-position: top;
+    border-radius: 50% / 46% 46% 54% 54%;
+  }
+  .mini-balloon--cutout :global(img) {
+    aspect-ratio: auto;
+    border-radius: 0;
+  }
+  .mini-balloon:not(.mini-balloon--cutout)::after {
+    content: '';
+    position: absolute;
+    inset-block-start: 100%;
+    inset-inline-start: 50%;
+    width: 1.5px;
+    height: 1.8rem;
+    background: var(--orange);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .mini-balloon {
+      animation: mini-sway 5s ease-in-out calc(var(--n) * -1.3s) infinite alternate;
+    }
+    @keyframes mini-sway {
+      from {
+        transform: rotate(-4deg);
+      }
+      to {
+        transform: rotate(4deg);
+      }
+    }
   }
 </style>

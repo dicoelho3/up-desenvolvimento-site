@@ -6,6 +6,7 @@ import SectionLabel from '../ui/SectionLabel.astro';
 import Button from '../ui/Button.astro';
 import BrandIcon from '../ui/BrandIcon.astro';
 import Doodle from '../ui/Doodle.astro';
+import { site } from '../../config/site';
 import { path, useTranslations, type Lang } from '../../i18n';
 
 interface Props {
@@ -23,7 +24,7 @@ const t = useTranslations(lang).home.join;
         <BrandIcon name="line/hand-raise" tone="cream" size={68} />
         <h2>{t.mentor.title}</h2>
         <p>{t.mentor.text}</p>
-        <Button href={path('volunteer', lang)} variant="orange">{t.mentor.cta}</Button>
+        <Button href={site.forms.volunteer} external lang={lang}>{t.mentor.cta}</Button>
       </article>
 
       <article class="join-card join-card--mustard" data-reveal style="--reveal-delay:120ms">

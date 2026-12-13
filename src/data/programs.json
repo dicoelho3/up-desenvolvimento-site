@@ -8,17 +8,17 @@
         "en": "Academic Mentoring"
       },
       "text": {
-        "pt": "Ajudar um jovem a superar os seus **desafios académicos e pessoais**, através de mentorias individuais ou em dupla com um mentor.",
-        "en": "Helping a young person overcome their **academic and personal challenges** through one-to-one or paired mentoring."
+        "pt": "Mentoria individual que combina apoio escolar, competências a longo prazo e uma relação de confiança que acompanha cada jovem.",
+        "en": "One-to-one mentoring that combines school support, long-term skills and a relationship of trust that stays with each young person."
       },
       "details": {
         "pt": [
-          "Sessões individuais",
-          "1h30, horário pós-laboral"
+          "Sessões individuais (1:1)",
+          "1h30, após as aulas"
         ],
         "en": [
-          "One-to-one sessions",
-          "1h30, after working hours"
+          "One-to-one sessions (1:1)",
+          "1h30, after school"
         ]
       },
       "frequency": "weekly",
@@ -40,17 +40,17 @@
         "en": "Psychosocial Activities"
       },
       "text": {
-        "pt": "Atividades lúdicas que desenvolvem **competências psicossociais** fora do contexto da sala de aula e do bairro.",
-        "en": "Playful activities that build **psychosocial skills** outside the classroom and the neighbourhood."
+        "pt": "Experiências lúdicas fora do bairro que despertam interesses e desenvolvem competências sociais e emocionais em novos contextos.",
+        "en": "Playful experiences outside the neighbourhood that spark interests and build social and emotional skills in new contexts."
       },
       "details": {
         "pt": [
-          "Programa em grupo",
-          "Manhã ou tarde, ao fim de semana"
+          "Atividades em grupo",
+          "Ao fim de semana"
         ],
         "en": [
-          "Group programme",
-          "Weekend mornings or afternoons"
+          "Group activities",
+          "At the weekend"
         ]
       },
       "frequency": "monthly",
@@ -72,20 +72,20 @@
         "en": "Study Support"
       },
       "text": {
-        "pt": "Um **ciclo de transformação social**: mentorados UP mais velhos dinamizam sessões de estudo com os mais novos.",
-        "en": "A **cycle of social change**: older UP mentees lead study sessions with younger ones."
+        "pt": "Um ciclo de transformação social: mentorados mais velhos apoiam os mais novos através de sessões de estudo, promovendo autonomia.",
+        "en": "A cycle of social change: older mentees support younger ones through study sessions, building autonomy."
       },
       "details": {
         "pt": [
           "Sessões em grupo",
-          "1h30, horário pós-laboral"
+          "1h30, após as aulas"
         ],
         "en": [
           "Group sessions",
-          "1h30, after working hours"
+          "1h30, after school"
         ]
       },
-      "frequency": "weekly",
+      "frequency": "inDevelopment",
       "highlight": {
         "pt": "Projeto-piloto",
         "en": "Pilot project"
@@ -104,15 +104,17 @@
         "en": "Social Grants"
       },
       "text": {
-        "pt": "Remover barreiras, identificando e **apoiando casos vulneráveis** com parceiros externos: legais, financeiros ou administrativos.",
-        "en": "Removing barriers by identifying and **supporting vulnerable cases** with external partners: legal, financial or administrative."
+        "pt": "Mobilização de recursos e parceiros especializados para responder a situações de vulnerabilidade financeira, legal ou administrativa.",
+        "en": "Mobilising resources and specialised partners to respond to situations of financial, legal or administrative vulnerability."
       },
       "details": {
         "pt": [
-          "Quando necessário"
+          "Quando necessário",
+          "Com profissionais parceiros"
         ],
         "en": [
-          "When needed"
+          "When needed",
+          "With partner professionals"
         ]
       },
       "frequency": "oneOff",

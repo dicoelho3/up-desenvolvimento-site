@@ -3,9 +3,10 @@
  * Testemunhos de voluntários — dados em src/data/testimonials.json.
  * Cada cartão parece um post-it ligeiramente torto.
  */
+import { Image } from 'astro:assets';
 import Rich from '../ui/Rich.astro';
 import SectionLabel from '../ui/SectionLabel.astro';
-import { testimonials } from '../../data';
+import { photo, testimonials } from '../../data';
 import { pick, type Lang } from '../../i18n';
 
 interface Props {
@@ -31,6 +32,7 @@ const { lang, label, title } = Astro.props;
               <figcaption>
                 <span class="note__name hand">{item.name}</span>
                 <span class="note__role">{pick(item.role, lang)}</span>
+                {item.photo && <Image src={photo(item.photo)} alt="" width={144} height={144} class="note__photo" />}
               </figcaption>
             </figure>
           </li>
@@ -87,6 +89,20 @@ const { lang, label, title } = Astro.props;
   }
   figcaption {
     display: grid;
+    grid-template-columns: 1fr auto;
+    column-gap: var(--space-s);
+  }
+  .note__name {
+    align-self: end;
+  }
+  /* carinha no canto inferior direito */
+  figcaption :global(.note__photo) {
+    grid-area: 1 / 2 / span 2 / auto;
+    width: 4.5rem;
+    height: 4.5rem;
+    border-radius: 50%;
+    object-fit: cover;
+    box-shadow: 0 0 0 3px var(--sun);
   }
   .note__name {
     font-size: var(--step-2);

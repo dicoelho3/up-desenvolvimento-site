@@ -20,6 +20,6 @@ const s = useTranslations(lang).support;
 <BaseLayout lang={lang} route="support" title={s.title} description={s.description}>
   <PageHero label={s.hero.label} title={s.hero.title} lead={s.hero.lead} image={photo('voluntaria-baloes.jpg')} imageAlt={s.hero.imageAlt} />
   <SupportOptions lang={lang} />
-  <StatsSection lang={lang} />
-  <PartnersSection lang={lang} />
+  <StatsSection lang={lang} compact />
+  <PartnersSection lang={lang} compact />
 </BaseLayout>

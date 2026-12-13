@@ -9,18 +9,20 @@ import { photo } from '../../data';
 
 interface Props {
   photos: { file: string; alt: string; caption?: string }[];
+  /** Fotos pequenas (cerca de 1/3): 6 numa linha no ecrã largo, 3 no telemóvel. */
+  small?: boolean;
   class?: string;
 }
-const { photos, class: className } = Astro.props;
+const { photos, small = false, class: className } = Astro.props;
 const tilts = [-2.5, 1.8, -1.2, 2.4];
 ---
 
-<ul class:list={['strip', className]} role="list">
+<ul class:list={['strip', { 'strip--small': small }, className]} role="list">
   {
     photos.map((p, i) => (
       <li class="strip__item" data-reveal style={`--tilt:${tilts[i % tilts.length]}deg;--reveal-delay:${i * 90}ms`}>
         <figure>
-          <Image src={photo(p.file)} alt={p.alt} widths={[400, 700, 1000]} sizes="(min-width: 60rem) 30vw, 85vw" />
+          <Image src={photo(p.file)} alt={p.alt} widths={small ? [200, 400] : [400, 700, 1000]} sizes={small ? '(min-width: 48rem) 15vw, 30vw' : '(min-width: 60rem) 30vw, 85vw'} />
           {p.caption && <figcaption class="hand">{p.caption}</figcaption>}
         </figure>
       </li>
@@ -34,6 +36,15 @@ const tilts = [-2.5, 1.8, -1.2, 2.4];
     grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
     gap: var(--space-l);
     padding: 0;
+  }
+  .strip--small {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--space-m) var(--space-s);
+  }
+  @media (min-width: 48rem) {
+    .strip--small {
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+    }
   }
   .strip__item figure {
     padding: 0.6rem 0.6rem 0;

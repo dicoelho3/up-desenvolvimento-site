@@ -59,6 +59,7 @@ export const pt = {
     weekly: 'Semanal',
     monthly: 'Mensal',
     oneOff: 'Pontual',
+    inDevelopment: 'Em desenvolvimento',
     since: 'desde',
     opensNewTab: '(abre numa nova janela)',
     emailCopied: 'Email copiado',
@@ -69,7 +70,7 @@ export const pt = {
     hero: {
       eyebrow: 'Associação de jovens voluntários · Grande Lisboa',
       title: 'Elevar *jovens.* Transformar comunidades.',
-      lead: 'Todas as semanas, os nossos mentores sentam-se ao lado de um jovem de um bairro vulnerável. Estudam juntos, conversam e constroem confiança. Uma mentoria de cada vez, o caminho começa a abrir-se.',
+      lead: 'Os nossos mentores acompanham jovens em contextos vulneráveis dentro e fora da sala: aprendem juntos, conversam, descobrem novos mundos. Pouco a pouco, o futuro ganha forma.',
       note: 'parte da equipa UP',
       secondary: 'Como funciona',
     },
@@ -95,7 +96,7 @@ export const pt = {
       title: 'De jovens. *Para jovens.*',
       kicker: 'A nossa missão',
       text: 'Promover mobilidade social e igualdade de oportunidades, **através do desenvolvimento de jovens em contextos vulneráveis.**',
-      body: 'Somos estudantes e jovens profissionais. Recrutamos, formamos e acompanhamos voluntários que, em parceria com associações locais, se tornam mentores de jovens nos seus próprios bairros.',
+      body: 'Somos uma comunidade de estudantes e jovens profissionais. Recrutamos, formamos e acompanhamos voluntários que, em parceria com associações locais, reforçam o apoio existente nos bairros e criam mais oportunidades para cada jovem.',
       link: 'Conhece a nossa história',
     },
     programs: {
@@ -109,9 +110,12 @@ export const pt = {
       link: 'Como medimos o impacto',
     },
     neighborhoods: {
-      label: 'Atuamos em parceria com',
-      title: 'Associações em *bairros* vulneráveis',
-      text: 'Não chegamos de fora com respostas feitas. Trabalhamos com quem já conhece cada bairro por dentro, e as mentorias acontecem nas sedes destas associações.',
+      label: 'Onde atuamos?',
+      title: 'Atuamos em parceria com *associações*',
+      text: [
+        'As associações locais conhecem o contexto e cultura das suas comunidades e construíram relações de confiança ao longo dos anos. O UP junta a essa experiência a energia e o compromisso dos seus voluntários, numa colaboração que fortalece ambas as partes.',
+        'É nos espaços destas associações que as mentorias acontecem, num ambiente seguro, familiar e próximo de cada jovem.',
+      ],
       mapAlt: 'Mapa da área de Lisboa com os bairros onde o UP atua',
       prev: 'Bairro anterior',
       next: 'Bairro seguinte',
@@ -120,7 +124,7 @@ export const pt = {
       label: 'Queres fazer parte?',
       mentor: {
         title: 'Dá 1h30 por semana',
-        text: 'Torna-te mentor de um jovem durante o ano letivo. Não precisas de ser professor, precisas de aparecer.',
+        text: 'Dá 1h30 por semana. Torna-te mentor de um jovem durante um ano letivo (ou mais), e deixa-te surpreender com o quanto também aprendes com ele.',
         cta: 'Quero ser mentor',
       },
       sponsor: {
@@ -135,7 +139,7 @@ export const pt = {
     },
     partners: {
       label: 'A nossa comunidade',
-      title: 'Contamos com vários *parceiros*',
+      title: 'Já colaborámos com vários *parceiros*',
     },
   },
 
@@ -154,15 +158,15 @@ export const pt = {
       items: [
         {
           title: 'Uma mentoria por semana',
-          text: 'Sessões de 1h30, individuais ou em dupla, em horário pós-laboral, na sede de uma associação parceira do bairro.',
+          text: 'Durante o ano letivo, acompanhas o mesmo jovem numa sessão semanal de 1h30, presencial e num turno fixo, na sede de uma associação local.',
         },
         {
           title: 'Uma relação de confiança',
-          text: 'Ajudas nos trabalhos e nos métodos de estudo, mas sobretudo estás presente. É essa continuidade que faz a diferença.',
+          text: 'Mais do que fazer TPCs, ajudas a desenvolver autonomia e hábitos de estudo. Uma relação que se constrói com tempo, persistência e empatia.',
         },
         {
-          title: 'Uma atividade por mês',
-          text: 'Aos fins de semana juntamos mentores e mentorados para sair do bairro: museus, escalada, ciência, desporto.',
+          title: 'Duas atividades por ano',
+          text: 'Participas em pelo menos duas atividades psicossociais, ao fim de semana, numa aventura que junta mentores e mentorados fora do contexto da escola.',
         },
       ],
     },
@@ -180,7 +184,7 @@ export const pt = {
       label: 'E tu, o que levas?',
       title: 'Não vais estar *sozinho*',
       items: [
-        { title: 'Formação', text: 'Encontro Anual de Voluntários em outubro e workshops ao longo do ano, alguns com a Teach For Portugal.' },
+        { title: 'Formação', text: 'Encontro Anual de Voluntários em outubro, com formação, atividades práticas e partilha de experiências, complementado por workshops ao longo do ano.' },
         { title: 'Acompanhamento', text: 'Cada bairro tem um coordenador que conhece os jovens, organiza os turnos e está lá quando surgem dúvidas.' },
         { title: 'Comunidade', text: 'Mais de 45 voluntários, jantares, teambuildings e amizades que ficam muito para lá do ano letivo.' },
         { title: 'Welcome Book', text: 'Um guia com tudo o que precisas para a primeira sessão: missão, boas práticas e materiais.' },
@@ -189,10 +193,11 @@ export const pt = {
     steps: {
       label: 'Como funciona?',
       title: 'Do formulário à *primeira* mentoria',
+      intro: 'Recrutamos duas vezes por ano, no início de cada semestre (setembro e janeiro). Fora destas alturas, aceitamos novos voluntários caso haja vaga.',
       items: [
-        { title: 'Candidatura', text: 'Preenches o formulário. Demora poucos minutos.' },
-        { title: 'Conversa', text: 'Entre setembro e outubro, falamos contigo para nos conhecermos e percebermos a tua disponibilidade.' },
-        { title: 'Formação', text: 'Participas no Encontro Anual de Voluntários e recebes o Welcome Book.' },
+        { title: 'Candidatura', text: 'Preenches o formulário online. Demora poucos minutos.' },
+        { title: 'Entrevista', text: 'Conhecemo-nos melhor: falamos do teu perfil, da tua motivação e do compromisso que podes assumir.' },
+        { title: 'Formação', text: 'Participas no onboarding e no Encontro Anual de Voluntários, e recebes o Welcome Book.' },
         { title: 'Primeira mentoria', text: 'Conheces o teu mentorado. A partir daqui, é semana a semana até ao fim do ano letivo.' },
       ],
     },
@@ -219,6 +224,8 @@ export const pt = {
         text: 'Todos os meses, uma saída diferente: marionetas, escalada, um circo de física, o Jardim Zoológico. Graças aos nossos parceiros, os jovens visitam sítios novos e descobrem do que são capazes.',
         list: ['Museu da Marioneta', 'Escalada', 'Circo de Física', 'Jardim Zoológico', 'Dia do UP'],
         listNote: 'algumas saídas de 2025/26',
+        partners: 'Procuramos parceiros para proporcionar novas atividades!',
+        partnersLink: 'Propor uma atividade',
       },
     },
     testimonials: {
@@ -235,7 +242,7 @@ export const pt = {
         },
         {
           q: 'Quanto tempo exige?',
-          a: 'Uma sessão semanal de 1h30, em horário pós-laboral, durante o ano letivo (outubro a maio). As atividades mensais ao fim de semana são opcionais, mas muito recomendadas.',
+          a: 'Uma sessão semanal de 1h30, num turno fixo, durante o ano letivo (outubro a maio). A isto juntam-se pelo menos duas atividades psicossociais por ano, ao fim de semana.',
         },
         {
           q: 'Onde são as mentorias?',
@@ -243,7 +250,7 @@ export const pt = {
         },
         {
           q: 'Quando posso candidatar-me?',
-          a: 'O recrutamento principal acontece entre setembro e outubro, mas podes preencher o formulário em qualquer altura e entramos em contacto quando houver vaga.',
+          a: 'Recrutamos duas vezes por ano, no início de cada semestre: setembro e janeiro. Podes preencher o formulário em qualquer altura. Fora destes períodos, entramos em contacto caso haja vaga.',
         },
         {
           q: 'Posso ajudar sem ser mentor?',
@@ -331,6 +338,30 @@ export const pt = {
         text: '**Do outro**, uma geração determinada a fazer a diferença, mas que nem sempre encontra a comunidade, a estrutura e a formação para um voluntariado responsável e com propósito.',
       },
     },
+    /** Índice fixo da página (as chaves são os ids das secções). */
+    index: {
+      label: 'Nesta página',
+      items: {
+        porque: 'Porquê',
+        fundadores: 'Co-fundadores',
+        equipa: 'Equipa',
+        percurso: 'Percurso',
+        valores: 'Valores',
+        eixos: 'Ambição',
+        metodologia: 'Metodologia',
+        impacto: 'Impacto',
+        parceiros: 'Parceiros',
+      },
+    },
+    gallery: {
+      label: 'O UP em fotografias',
+      group: 'Grande grupo de voluntários do UP, com o roll-up da associação',
+      circle: 'Voluntários sentados em roda numa formação',
+      balloons: 'Voluntários do UP com uma torre de balões laranja e azuis',
+      envelopes: 'Mãos de voluntários a segurar envelopes com casos práticos',
+      pottery: 'Canecas de barro feitas numa oficina de cerâmica',
+      volunteer: 'Uma voluntária do UP sentada com balões laranja',
+    },
     axes: {
       label: 'Qual é a nossa ambição?',
       title: 'Eixos *estratégicos*',
@@ -362,6 +393,7 @@ export const pt = {
     method: {
       label: 'Como criamos impacto positivo e duradouro?',
       title: 'Metodologia *UP*',
+      knot: 'o método UP',
       items: [
         { title: 'Contexto no terreno', text: 'Trabalhamos dentro dos bairros, com as associações que já lá estão.' },
         { title: 'Abordagem completa', text: 'Acompanhamos o percurso escolar e o pessoal, dentro e fora da sala.' },
@@ -377,6 +409,7 @@ export const pt = {
       label: 'Estatísticas',
       title: 'Como *medimos* impacto?',
       text: 'Os nossos questionários semestrais cruzam a perspetiva de mentorados e mentores com indicadores objetivos e subjetivos. Assim acompanhamos mudanças ao longo do tempo e melhoramos os programas.',
+      source: 'Dados do questionário de 2021. Serão atualizados com o relatório de impacto 2025/26.',
       mentees: 'Mentorados',
       mentors: 'Mentores',
     },
@@ -384,22 +417,14 @@ export const pt = {
       label: 'A equipa',
       title: 'Quem faz o UP *hoje*',
       text: 'A Direção do UP em 2026/27 e as áreas de que cada um trata. É com estas pessoas que vais falar quando te juntares a nós.',
-      members: 'Mesa',
     },
     founders: {
       label: 'Onde tudo começou',
       title: 'Os *co-fundadores*',
     },
-    governance: {
-      label: 'Como nos organizamos',
-      title: 'Uma associação *a sério*',
-      text: 'Desde dezembro de 2022 somos uma Associação Legal Sem Fins Lucrativos. Todos os anos publicamos um Plano de Atividades e um Relatório de Atividades e Contas, aprovados em Assembleia Geral.',
-      bodies: [
-        { title: 'Assembleia Geral', text: 'Aprova planos, relatórios e elege os órgãos sociais.' },
-        { title: 'Direção', text: 'Gere a associação no dia a dia e define a estratégia.' },
-        { title: 'Conselho Fiscal', text: 'Acompanha as contas e garante transparência.' },
-        { title: 'Conselho Consultivo', text: 'Os quatro co-fundadores, que aconselham a Direção e protegem a missão.' },
-      ],
+    partnerMap: {
+      title: 'As associações dos nossos *bairros*',
+      legend: 'Bairros com associação parceira do UP',
     },
   },
 

@@ -71,6 +71,7 @@ const stepIcons: LineIconName[] = ['note-edit', 'chat-dots', 'presentation', 'ha
   <Steps
     label={v.steps.label}
     title={v.steps.title}
+    intro={v.steps.intro}
     items={v.steps.items.map((item, i) => ({ ...item, icon: stepIcons[i] }))}
   />
 

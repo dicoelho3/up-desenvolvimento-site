@@ -15,7 +15,7 @@ const { lang } = Astro.props;
 const g = useTranslations(lang).about.gap;
 ---
 
-<section class="gap paper paper--mustard">
+<section class="gap paper paper--mustard" id="porque">
   <div class="container">
     <SectionLabel text={g.label} />
     <Rich as="h2" text={g.title} class="gap__title" />

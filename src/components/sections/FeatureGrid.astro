@@ -1,7 +1,7 @@
 ---
 /**
  * Grelha de pontos com ícone, título e texto.
- * Usada em "O que faz um mentor", "O que levas", "Metodologia", etc.
+ * Usada em "O que faz um mentor", "O que levas", "Os nossos valores".
  */
 import Rich from '../ui/Rich.astro';
 import SectionLabel from '../ui/SectionLabel.astro';
@@ -17,7 +17,7 @@ interface Props {
   title: string;
   items: Item[];
   tone?: 'cream' | 'mustard' | 'navy';
-  /** "cards": caixas azuis (estilo Metodologia UP); "plain": texto solto com numeração. */
+  /** "cards": caixas azuis; "plain": texto solto com numeração. */
   look?: 'cards' | 'plain';
   id?: string;
 }

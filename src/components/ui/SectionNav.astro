@@ -1,0 +1,100 @@
+---
+/**
+ * Índice fixo de uma página longa: links para as secções, sempre à vista enquanto se lê.
+ * No telemóvel desliza na horizontal. A secção visível fica destacada.
+ *
+ * <SectionNav label="Nesta página" items={{ equipa: 'Equipa', impacto: 'Impacto' }} />
+ * (as chaves são os ids das secções, pela ordem em que aparecem na página)
+ */
+interface Props {
+  label: string;
+  items: Record<string, string>;
+}
+const { label, items } = Astro.props;
+---
+
+<nav class="section-nav" aria-label={label} data-section-nav>
+  <ul class="container section-nav__list" role="list">
+    {
+      Object.entries(items).map(([id, text]) => (
+        <li>
+          <a href={`#${id}`}>{text}</a>
+        </li>
+      ))
+    }
+  </ul>
+</nav>
+
+<script>
+  // Destaca no índice a secção que está a passar pelo terço de cima do ecrã
+  const nav = document.querySelector<HTMLElement>('[data-section-nav]');
+  const list = nav?.querySelector('ul');
+  if (nav && list) {
+    const links = new Map([...nav.querySelectorAll('a')].map((a) => [a.hash.slice(1), a]));
+    const io = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          const link = links.get(entry.target.id)!;
+          if (!entry.isIntersecting) {
+            link.removeAttribute('aria-current');
+            continue;
+          }
+          link.setAttribute('aria-current', 'true');
+          // só desliza a lista na horizontal (nunca a página)
+          list.scrollTo({ left: link.offsetLeft - list.clientWidth / 2 + link.offsetWidth / 2 });
+        }
+      },
+      { rootMargin: '-30% 0px -69% 0px' },
+    );
+    links.forEach((_, id) => {
+      const section = document.getElementById(id);
+      if (section) io.observe(section);
+    });
+  }
+</script>
+
+<style>
+  .section-nav {
+    position: sticky;
+    z-index: 40;
+    inset-block-start: 0;
+    background: var(--cream) url('/textures/paper-cream.webp') center / 1200px auto;
+    border-block: 1px solid var(--line);
+    transition: inset-block-start 0.35s var(--ease-out);
+  }
+  /* Quando a barra do site está à vista, o índice fica logo por baixo dela */
+  :global(body:has(.site-header:not(.is-hidden))) .section-nav {
+    inset-block-start: 4.5rem;
+  }
+  :global(html:has(.section-nav)) {
+    scroll-padding-top: 7rem;
+  }
+  .section-nav__list {
+    position: relative;
+    display: flex;
+    justify-content: safe center;
+    gap: clamp(1rem, 2.2vw, 1.9rem);
+    padding: 0;
+    overflow-x: auto;
+    scrollbar-width: none;
+    scroll-behavior: smooth;
+  }
+  .section-nav a {
+    display: block;
+    padding-block: 0.7em;
+    border-block-end: 3px solid transparent;
+    font-size: var(--step--1);
+    font-weight: 500;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+  .section-nav a:hover,
+  .section-nav a[aria-current] {
+    border-color: var(--orange);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .section-nav__list {
+      scroll-behavior: auto;
+    }
+  }
+</style>

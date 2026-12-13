@@ -55,6 +55,7 @@ export const en: typeof pt = {
     weekly: 'Weekly',
     monthly: 'Monthly',
     oneOff: 'As needed',
+    inDevelopment: 'In development',
     since: 'since',
     opensNewTab: '(opens in a new tab)',
     emailCopied: 'Email copied',
@@ -65,7 +66,7 @@ export const en: typeof pt = {
     hero: {
       eyebrow: 'A youth-led non-profit · Greater Lisbon',
       title: 'Lifting *young people.* Transforming communities.',
-      lead: 'Every week, our mentors sit down next to a young person from a vulnerable neighbourhood. They study together, talk and build trust. One session at a time, new paths start to open.',
+      lead: 'Our mentors support young people in vulnerable contexts inside and outside the classroom: they learn together, talk and discover new worlds. Little by little, the future takes shape.',
       note: 'part of the UP team',
       secondary: 'How it works',
     },
@@ -91,7 +92,7 @@ export const en: typeof pt = {
       title: 'By young people. *For young people.*',
       kicker: 'Our mission',
       text: 'To promote social mobility and equal opportunities **by supporting the development of young people in vulnerable contexts.**',
-      body: 'We are students and young professionals. We recruit, train and support volunteers who, together with local associations, become mentors to young people in their own neighbourhoods.',
+      body: 'We are a community of students and young professionals. We recruit, train and support volunteers who, together with local associations, strengthen the support already there in the neighbourhoods and create more opportunities for each young person.',
       link: 'Read our story',
     },
     programs: {
@@ -105,9 +106,12 @@ export const en: typeof pt = {
       link: 'How we measure impact',
     },
     neighborhoods: {
-      label: 'We work together with',
-      title: 'Associations in vulnerable *neighbourhoods*',
-      text: 'We don’t arrive with ready-made answers. We partner with people who already know each neighbourhood from the inside, and sessions take place at their premises.',
+      label: 'Where do we work?',
+      title: 'We work in partnership with *associations*',
+      text: [
+        'Local associations know the context and culture of their communities and have built relationships of trust over the years. UP adds the energy and commitment of its volunteers to that experience, in a collaboration that strengthens both sides.',
+        'Mentoring sessions take place at these associations, in a safe, familiar setting close to each young person.',
+      ],
       mapAlt: 'Map of the Lisbon area showing the neighbourhoods where UP works',
       prev: 'Previous neighbourhood',
       next: 'Next neighbourhood',
@@ -116,7 +120,7 @@ export const en: typeof pt = {
       label: 'Want to be part of it?',
       mentor: {
         title: 'Give 1h30 a week',
-        text: 'Mentor a young person throughout the school year. You don’t need to be a teacher, you need to show up.',
+        text: 'Give 1h30 a week. Mentor a young person for a school year (or more), and let yourself be surprised by how much you learn from them too.',
         cta: 'Become a mentor',
       },
       sponsor: {
@@ -131,7 +135,7 @@ export const en: typeof pt = {
     },
     partners: {
       label: 'Our community',
-      title: 'Backed by many *partners*',
+      title: 'We have worked with many *partners*',
     },
   },
 
@@ -150,15 +154,15 @@ export const en: typeof pt = {
       items: [
         {
           title: 'One session a week',
-          text: '1h30 sessions, one-to-one or in pairs, after working hours, at the premises of a local partner association.',
+          text: 'Throughout the school year, you support the same young person in a weekly 1h30 session, in person and at a fixed time, at the premises of a local association.',
         },
         {
           title: 'A relationship built on trust',
-          text: 'You help with homework and study methods, but above all you show up. That consistency is what makes the difference.',
+          text: 'More than doing homework, you help them build autonomy and study habits. It is a relationship that takes time, persistence and empathy.',
         },
         {
-          title: 'One activity a month',
-          text: 'On weekends, mentors and mentees leave the neighbourhood together: museums, climbing, science, sports.',
+          title: 'Two activities a year',
+          text: 'You take part in at least two psychosocial activities, at the weekend, an adventure that brings mentors and mentees together outside school.',
         },
       ],
     },
@@ -176,7 +180,7 @@ export const en: typeof pt = {
       label: 'What’s in it for you?',
       title: 'You won’t be *alone*',
       items: [
-        { title: 'Training', text: 'Our Annual Volunteer Meeting in October and workshops throughout the year, some with Teach For Portugal.' },
+        { title: 'Training', text: 'Our Annual Volunteer Meeting in October, with training, hands-on activities and shared experiences, complemented by workshops throughout the year.' },
         { title: 'Support', text: 'Each neighbourhood has a coordinator who knows the young people, organises shifts and is there when questions come up.' },
         { title: 'Community', text: 'Over 45 volunteers, dinners, team-buildings and friendships that last well beyond the school year.' },
         { title: 'Welcome Book', text: 'A guide with everything you need for your first session: mission, good practices and materials.' },
@@ -185,10 +189,11 @@ export const en: typeof pt = {
     steps: {
       label: 'How does it work?',
       title: 'From the form to your *first* session',
+      intro: 'We recruit twice a year, at the start of each semester (September and January). Outside these periods, we welcome new volunteers if there is a spot.',
       items: [
-        { title: 'Apply', text: 'Fill in the form. It only takes a few minutes.' },
-        { title: 'Chat', text: 'Between September and October we talk to get to know you and understand your availability.' },
-        { title: 'Training', text: 'You join the Annual Volunteer Meeting and receive the Welcome Book.' },
+        { title: 'Apply', text: 'Fill in the online form. It only takes a few minutes.' },
+        { title: 'Interview', text: 'We get to know each other better: we talk about your profile, your motivation and the commitment you can make.' },
+        { title: 'Training', text: 'You take part in the onboarding and the Annual Volunteer Meeting, and receive the Welcome Book.' },
         { title: 'First session', text: 'You meet your mentee. From here on, it’s week by week until the end of the school year.' },
       ],
     },
@@ -215,6 +220,8 @@ export const en: typeof pt = {
         text: 'Every month, a different outing: puppets, climbing, a physics circus, the zoo. Thanks to our partners, young people visit new places and discover what they are capable of.',
         list: ['Puppet Museum', 'Climbing', 'Physics Circus', 'Lisbon Zoo', 'UP Day'],
         listNote: 'some 2025/26 outings',
+        partners: 'We are looking for partners to offer new activities!',
+        partnersLink: 'Suggest an activity',
       },
     },
     testimonials: {
@@ -231,7 +238,7 @@ export const en: typeof pt = {
         },
         {
           q: 'How much time does it take?',
-          a: 'One 1h30 session a week, after working hours, during the school year (October to May). The monthly weekend activities are optional but highly recommended.',
+          a: 'One 1h30 session a week, at a fixed time, during the school year (October to May). On top of that, at least two psychosocial activities a year, at the weekend.',
         },
         {
           q: 'Where do sessions take place?',
@@ -239,7 +246,7 @@ export const en: typeof pt = {
         },
         {
           q: 'When can I apply?',
-          a: 'Our main recruitment runs from September to October, but you can fill in the form any time and we’ll get in touch when there’s a spot.',
+          a: 'We recruit twice a year, at the start of each semester: September and January. You can fill in the form at any time. Outside these periods, we’ll get in touch if there’s a spot.',
         },
         {
           q: 'Can I help without being a mentor?',
@@ -327,6 +334,29 @@ export const en: typeof pt = {
         text: '**On the other**, a generation determined to make a difference, but that doesn’t always find the community, structure and training for responsible, purposeful volunteering.',
       },
     },
+    index: {
+      label: 'On this page',
+      items: {
+        porque: 'Why',
+        fundadores: 'Co-founders',
+        equipa: 'Team',
+        percurso: 'Journey',
+        valores: 'Values',
+        eixos: 'Ambition',
+        metodologia: 'Method',
+        impacto: 'Impact',
+        parceiros: 'Partners',
+      },
+    },
+    gallery: {
+      label: 'UP in pictures',
+      group: 'A large group of UP volunteers with the association’s roll-up banner',
+      circle: 'Volunteers sitting in a circle during training',
+      balloons: 'UP volunteers with a tower of orange and blue balloons',
+      envelopes: 'Volunteers’ hands holding envelopes with case studies',
+      pottery: 'Clay mugs made at a pottery workshop',
+      volunteer: 'A UP volunteer sitting with orange balloons',
+    },
     axes: {
       label: 'What is our ambition?',
       title: 'Strategic *pillars*',
@@ -358,6 +388,7 @@ export const en: typeof pt = {
     method: {
       label: 'How do we create lasting impact?',
       title: 'The UP *method*',
+      knot: 'the UP method',
       items: [
         { title: 'On-the-ground context', text: 'We work inside the neighbourhoods, with the associations already there.' },
         { title: 'Holistic approach', text: 'We support both school and personal journeys, inside and outside the classroom.' },
@@ -373,6 +404,7 @@ export const en: typeof pt = {
       label: 'In numbers',
       title: 'How do we *measure* impact?',
       text: 'Our twice-yearly surveys combine the views of mentees and mentors with objective and subjective indicators. This lets us track change over time and keep improving our programmes.',
+      source: 'Data from the 2021 survey. It will be updated with the 2025/26 impact report.',
       mentees: 'Mentees',
       mentors: 'Mentors',
     },
@@ -380,22 +412,14 @@ export const en: typeof pt = {
       label: 'The team',
       title: 'Who runs UP *today*',
       text: 'UP’s board for 2026/27 and what each of them looks after. These are the people you’ll talk to when you join us.',
-      members: 'Members',
     },
     founders: {
       label: 'Where it all began',
       title: 'The *co-founders*',
     },
-    governance: {
-      label: 'How we are organised',
-      title: 'A *proper* association',
-      text: 'Since December 2022 we have been a legally registered non-profit association. Every year we publish an Activity Plan and an Activity & Accounts Report, approved by our General Assembly.',
-      bodies: [
-        { title: 'General Assembly', text: 'Approves plans and reports and elects the governing bodies.' },
-        { title: 'Board', text: 'Runs the association day to day and sets the strategy.' },
-        { title: 'Audit Committee', text: 'Oversees the accounts and ensures transparency.' },
-        { title: 'Advisory Council', text: 'The four co-founders, who advise the Board and safeguard the mission.' },
-      ],
+    partnerMap: {
+      title: 'The associations in our *neighbourhoods*',
+      legend: 'Neighbourhoods with a UP partner association',
     },
   },
 

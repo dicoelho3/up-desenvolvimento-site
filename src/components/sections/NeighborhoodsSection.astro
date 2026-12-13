@@ -15,7 +15,7 @@ import LineIcon from '../ui/LineIcon.astro';
 import SectionLabel from '../ui/SectionLabel.astro';
 import Doodle from '../ui/Doodle.astro';
 import { neighborhoods, partnerLogo } from '../../data';
-import map from '../../data/map.json';
+import { map, toPct } from '../../lib/map';
 import landmarksJson from '../../data/map-landmarks.json';
 import type { LineIconName } from '../../lib/line-icons';
 import { useTranslations, type Lang } from '../../i18n';
@@ -27,14 +27,6 @@ const { lang } = Astro.props;
 const t = useTranslations(lang);
 const nb = t.home.neighborhoods;
 
-// Posição (em % da imagem do mapa), pela mesma projeção do gerador do mapa
-const scale = 2 ** map.zoom * 256;
-const toPct = (lat: number, lng: number) => {
-  const r = (lat * Math.PI) / 180;
-  const x = ((lng + 180) / 360) * scale - map.x0;
-  const y = ((1 - Math.log(Math.tan(r) + 1 / Math.cos(r)) / Math.PI) / 2) * scale - map.y0;
-  return { left: (x / map.width) * 100, top: (y / map.height) * 100 };
-};
 // Por ordem cronológica (ano de início da parceria): o número no mapa conta a história do UP
 const hoods = [...neighborhoods]
   .sort((a, b) => a.since.localeCompare(b.since))
@@ -53,7 +45,7 @@ const landmarks = landmarksJson.items.map((l) => ({
     <div class="hoods__intro">
       <SectionLabel text={nb.label} />
       <Rich as="h2" text={nb.title} class="hoods__title" />
-      <p>{nb.text}</p>
+      {nb.text.map((paragraph) => <p>{paragraph}</p>)}
     </div>
 
     <div class="hoods__widget" data-hoods data-reveal>
@@ -152,8 +144,8 @@ const landmarks = landmarksJson.items.map((l) => ({
   }
   :global(.hoods__string) {
     width: clamp(8rem, 14vw, 12rem);
-    inset-block-end: -3rem;
-    inset-inline-start: -3rem;
+    inset-block-end: -5rem;
+    inset-inline-start: -5rem;
     rotate: 160deg;
     opacity: 0.85;
   }
@@ -180,7 +172,10 @@ const landmarks = landmarksJson.items.map((l) => ({
     margin-block-end: var(--space-m);
   }
   .hoods__intro p {
-    max-width: 38ch;
+    max-width: 46ch;
+  }
+  .hoods__intro p + p {
+    margin-block-start: var(--space-s);
   }
 
   /* — O bloco: mapa + cartão na mesma moldura — */
@@ -257,7 +252,7 @@ const landmarks = landmarksJson.items.map((l) => ({
     rotate: -28deg;
   }
 
-  /* — Marcadores: número num círculo (+ nome no ecrã largo) — */
+  /* — Marcadores: número num círculo + nome — */
   .pin {
     position: absolute;
     z-index: 1;
@@ -320,8 +315,13 @@ const landmarks = landmarksJson.items.map((l) => ({
     color: var(--white);
   }
   @media (max-width: 47.99rem) {
+    .pin {
+      font-size: 0.85em;
+      gap: 0.2em;
+    }
     .pin__label {
-      display: none;
+      padding: 0.1em 0.5em;
+      font-size: 0.72rem;
     }
   }
 
